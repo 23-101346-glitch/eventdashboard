@@ -12,7 +12,7 @@ const Login = () => {
   const handleLogin = () => {
     if (email === 'admin@example.com' && password === '123456') {
       setError('');
-      navigate('/dashboard'); // 🔥 GO TO DASHBOARD
+      navigate('/dashboard');
     } else {
       setError('Invalid email or password');
     }

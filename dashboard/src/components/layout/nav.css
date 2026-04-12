@@ -1,0 +1,46 @@
+.navdiv{
+    width: 255.2px;
+height: 705.6px;
+flex-shrink: 0;
+display: flex;
+flex-direction: column;
+background: rgba(10, 10, 27, 0.95);
+}
+.adminnav{
+    display: inline-flex;
+height: 64px;
+padding-left: 24px;
+align-items: center;
+border: 0.8px solid #1E2939;
+background: rgba(10, 10, 27, 0.95);
+}
+.adminnavdiv{
+    display: flex;
+width: 110.075px;
+height: 40px;
+align-items: center;
+gap: 12px;
+
+}
+.adminlogo{
+    width: 40px;
+height: 40px;
+background-image: url(../../assets/adminlogo.png);
+}
+.admin{
+    color: #FFF;
+font-size: 20px;
+font-style: normal;
+font-weight: 400;
+line-height: 28px; /* 140% */
+}
+.nav1{
+    display: flex;
+height: 641.6px;
+padding: 24px 16px 0 16px;
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+align-self: stretch;
+border: 0.8px solid #1E2939
+}

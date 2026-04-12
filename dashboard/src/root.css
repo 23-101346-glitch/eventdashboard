@@ -1,0 +1,20 @@
+:root{
+--bg-primary: #030213;      /* Main app background (very dark blue-purple) */
+--bg-secondary: #0A0A1B;    /* Cards, sidebar (dark purple) */
+--bg-tertiary: #1A1A2E;     /* Inputs, nested elements (medium purple) */
+--gradient-start: #E91E8C;  /* Magenta/Pink */
+--gradient-end: #9333EA;    /* Purple */
+--text-primary: #FFFFFF;    /* White - headings, important text */
+--text-secondary: #D1D5DB;  /* Light gray - body text */
+--text-muted: #9CA3AF;      /* Medium gray - labels */
+--text-disabled: #6B7280;   /* Dark gray - disabled states */
+--border-default: #374151;  /* Gray-800 */
+--border-light: #4B5563;    /* Gray-700 */
+--success: #10B981;         /* Green */
+--warning: #F59E0B ;        /* Yellow/Orange */
+--error: #EF4444 ;          /* Red */
+--info: #3B82F6 ;           /* Blue */
+--boarderr:#1E2939;
+--boxshadow:0 25px 50px -12px rgba(0, 0, 0, 0.25);
+--linear: linear-gradient(90deg, #E91E8C 0%, #E32693 7.14%, #DC2C9A 14.29%, #D630A1 21.43%, #D034A8 28.57%, #CA36AF 35.71%, #C338B6 42.86%, #BD39BD 50%, #B73AC3 57.14%, #B13ACA 64.29%, #AB3AD0 71.43%, #A539D7 78.57%, #9F38DD 85.71%, #9936E4 92.86%, #9333EA 100%);
+}

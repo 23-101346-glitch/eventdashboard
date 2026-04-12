@@ -1,0 +1,139 @@
+@font-face {
+    font-family: 'in';
+    src: url(../fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
+*{
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease-in-out;
+    scroll-behavior: smooth;
+    text-align: center;
+    font-family:'in';
+    box-sizing: border-box;
+}
+.login{
+     background-color: var(--bg-primary);
+     width: 100%;
+    height: 731.6px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+.logindiv{
+    display: flex;
+    width: 448px;
+    height: 549.588px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+.logo{
+    width: 71px;
+    height: 71px;
+    background-image: url(../assets/logo.png);
+}
+h1{
+     color: var(--text-primary);
+    text-align: center;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px; /* 120% */
+}
+h2{
+    color: var(--text-muted);
+text-align: center;
+font-family: Inter;
+font-size: 16px;
+font-style: normal;
+font-weight: 400;
+line-height: 24px; /* 150% */
+}
+h3{
+    color: var(--text-primary);
+  font-family: Inter;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 32px; /* 133.333% */
+}
+.logindiv1{
+    display: flex;
+    height: 369.587px;
+    padding: 32.8px 32.8px 0.8px 32.8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    flex-shrink: 0;
+    align-self: stretch;
+    border-radius: 16px;
+    border: 0.8px solid var(--boarderr);
+    background:var(--bg-secondary);
+    box-shadow: var(--boxshadow);
+    margin-top: 30px;
+}
+.infofill{
+    display: flex;
+    height: 204px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+.signinbt{
+    display: flex;
+    padding: 13.8px 0 14.2px 0;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 8px;
+    background:var(--linear);
+    color: var(--text-primary);
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; /* 142.857% */
+}
+.loginp{
+    color: #6A7282;
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+    align-self: center;
+    justify-content: center;
+    display: flex;
+}
+.input {
+    width: 100%;
+    height: 36px;
+    padding: 8px 12px;
+
+    border-radius: 8px;
+    border: 1px solid #364153;
+    background: #1A1A2E;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+}
+
+.input::placeholder {
+    color: #6A7282;
+}
+
+.input:focus {
+    border-color: #7C5CFF;
+    box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.2);
+}
+
+.error {
+    color: #ff4d4d;
+    font-size: 13px;
+    margin-top: -10px;
+}

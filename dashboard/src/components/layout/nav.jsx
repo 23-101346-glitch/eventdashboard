@@ -60,8 +60,8 @@ const Nav = () => {
           <Navtext
             navtext="Categories"
             navicon={icon4}
-            active={isActive('/categories')}
-            onClick={() => goTo('/categories')}
+            active={isActive('/category')}
+            onClick={() => goTo('/category')}
           />
 
           <Navtext

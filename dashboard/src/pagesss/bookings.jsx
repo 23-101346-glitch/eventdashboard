@@ -16,19 +16,21 @@ const Bookings = () => {
     const [bookings, setBookings] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const [editingId, setEditingId] = useState(null);
+    const [editData, setEditData] = useState({});
+
     useEffect(() => {
         fetchBookings();
     }, []);
 
     const fetchBookings = async () => {
+
         setLoading(true);
 
         const { data, error } = await supabase
-            .from('Bookings')
+            .from('Allbookings')
             .select('*')
             .order('created_at', { ascending: false });
-
-        console.log("BOOKINGS:", data, error);
 
         if (error) {
             setBookings([]);
@@ -37,6 +39,53 @@ const Bookings = () => {
         }
 
         setLoading(false);
+    };
+
+    const deleteBooking = async (id) => {
+
+        const confirmDelete = window.confirm("Delete booking?");
+        if (!confirmDelete) return;
+
+        const { error } = await supabase
+            .from('Allbookings')
+            .delete()
+            .eq('id', id);
+
+        if (!error) {
+            setBookings(bookings.filter(b => b.id !== id));
+        }
+    };
+
+
+    const startEdit = (b) => {
+        setEditingId(b.id);
+        setEditData(b);
+    };
+    const handleChange = (e) => {
+        setEditData({
+            ...editData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const saveEdit = async (id) => {
+
+        const { error } = await supabase
+            .from('Allbookings')
+            .update({
+                customer_name: editData.customer_name,
+                event_name: editData.event_name,
+                tickets: editData.tickets,
+                price: editData.price,
+                booking_date: editData.booking_date,
+                status: editData.status
+            })
+            .eq('id', id);
+
+        if (!error) {
+            setEditingId(null);
+            fetchBookings();
+        }
     };
 
     return (
@@ -50,34 +99,15 @@ const Bookings = () => {
                     <h2>Manage and track all event bookings</h2>
                 </div>
 
-               
+              
                 <div className='bookingdiv11'>
-                    <Bookchart
-                        totalb='Total Bookings'
-                        bnum='5'
-                        biconb={bb1}
-                    />
-
-                    <Bookchart
-                        totalb='Confirmed'
-                        bnum='2'
-                        biconb={bb2}
-                    />
-
-                    <Bookchart
-                        totalb='Pending'
-                        bnum='6'
-                        biconb={bb3}
-                    />
-
-                    <Bookchart
-                        totalb='Cancelled'
-                        bnum='2'
-                        biconb={bb4}
-                    />
+                    <Bookchart totalb='Total Bookings' bnum={bookings.length} biconb={bb1} />
+                    <Bookchart totalb='Confirmed' bnum={bookings.filter(b => b.status === "confirmed").length} biconb={bb2} />
+                    <Bookchart totalb='Pending' bnum={bookings.filter(b => b.status === "pending").length} biconb={bb3} />
+                    <Bookchart totalb='Cancelled' bnum={bookings.filter(b => b.status === "cancelled").length} biconb={bb4} />
                 </div>
 
-                
+               
                 <div className='alleventstable'>
 
                     <div className='titleediv'>
@@ -85,13 +115,14 @@ const Bookings = () => {
                     </div>
 
                     <table className='eventsTable'>
+
                         <thead>
                             <tr>
                                 <th>Customer</th>
                                 <th>Event</th>
                                 <th>Tickets</th>
                                 <th>Price</th>
-                                <th>Booking Date</th>
+                                <th>Date</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -100,33 +131,119 @@ const Bookings = () => {
                         <tbody>
 
                             {loading ? (
-                                <tr>
-                                    <td colSpan="7">Loading...</td>
-                                </tr>
+                                <tr><td colSpan="7">Loading...</td></tr>
                             ) : bookings.length === 0 ? (
-                                <tr>
-                                    <td colSpan="7">No bookings found</td>
-                                </tr>
+                                <tr><td colSpan="7">No bookings</td></tr>
                             ) : (
-                                bookings.map((b) => (
+                                bookings.map(b => (
                                     <tr key={b.id}>
-                                        <td>{b.customer_name}</td>
-                                        <td>{b.event_name}</td>
-                                        <td>{b.tickets}</td>
-                                        <td>${b.price}</td>
-                                        <td>{b.booking_date}</td>
 
-                                        <td className={`status ${b.status}`}>
-                                            {b.status}
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="username"
+                                                    value={editData.username}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : b.username}
+                                        </td>
+
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="event_name"
+                                                    value={editData.event_name}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : b.event_name}
+                                        </td>
+
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="tickets"
+                                                    value={editData.tickets}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : b.tickets}
+                                        </td>
+
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="price"
+                                                    value={editData.price}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : `$${b.price}`}
+                                        </td>
+
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="booking_date"
+                                                    value={editData.booking_date}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : b.booking_date}
+                                        </td>
+
+                                        <td>
+                                            {editingId === b.id ? (
+                                                <input
+                                                    name="status"
+                                                    value={editData.status}
+                                                    onChange={handleChange}
+                                                />
+                                            ) : (
+                                                <span className={`status ${b.status}`}>
+                                                    {b.status}
+                                                </span>
+                                            )}
                                         </td>
 
                                         <td>
                                             <div className='actions'>
-                                                <span className='viewBtn'>View</span>
-                                                <span className='editBtn'>Edit</span>
-                                                <span className='deleteBtn'>Delete</span>
+
+                                                {editingId === b.id ? (
+                                                    <>
+                                                        <span
+                                                            className='editBtn'
+                                                            onClick={() => saveEdit(b.id)}
+                                                        >
+                                                            Save
+                                                        </span>
+
+                                                        <span
+                                                            className='deleteBtn'
+                                                            onClick={() => setEditingId(null)}
+                                                        >
+                                                            Cancel
+                                                        </span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <span className='viewBtn'>View</span>
+
+                                                        <span
+                                                            className='editBtn'
+                                                            onClick={() => startEdit(b)}
+                                                        >
+                                                            Edit
+                                                        </span>
+
+                                                        <span
+                                                            className='deleteBtn'
+                                                            onClick={() => deleteBooking(b.id)}
+                                                        >
+                                                            Delete
+                                                        </span>
+                                                    </>
+                                                )}
+
                                             </div>
                                         </td>
+
                                     </tr>
                                 ))
                             )}

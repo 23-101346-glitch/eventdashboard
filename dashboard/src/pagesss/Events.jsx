@@ -15,7 +15,9 @@ const Events = () => {
         fetchEvents();
     }, []);
 
+    // FETCH EVENTS
     const fetchEvents = async () => {
+
         setLoading(true);
 
         const { data, error } = await supabase
@@ -32,6 +34,24 @@ const Events = () => {
         }
 
         setLoading(false);
+    };
+
+    // DELETE EVENT
+    const deleteEvent = async (id) => {
+
+        const confirmDelete = window.confirm("Are you sure you want to delete this event?");
+        if (!confirmDelete) return;
+
+        const { error } = await supabase
+            .from('Event')
+            .delete()
+            .eq('id', id);
+
+        if (error) {
+            console.log("Delete error:", error);
+        } else {
+            setEvents(events.filter((e) => e.id !== id));
+        }
     };
 
     return (
@@ -51,13 +71,12 @@ const Events = () => {
 
                 <div className='alleventstable'>
 
-                 
                     <div className='titleediv'>
                         <h6 className='chartt'>All Events</h6>
                     </div>
 
-                    
                     <table className='eventsTable'>
+
                         <thead>
                             <tr>
                                 <th>Event</th>
@@ -71,36 +90,56 @@ const Events = () => {
                         </thead>
 
                         <tbody>
+
                             {loading ? (
                                 <tr>
                                     <td colSpan="7">Loading...</td>
                                 </tr>
+
                             ) : events.length === 0 ? (
                                 <tr>
                                     <td colSpan="7">No events found</td>
                                 </tr>
+
                             ) : (
                                 events.map((e) => (
                                     <tr key={e.id}>
+
                                         <td>{e.event_name}</td>
                                         <td>{e.category}</td>
                                         <td>{e.date}</td>
                                         <td>{e.location}</td>
                                         <td>${e.price}</td>
+
                                         <td className={`status ${e.status}`}>
                                             {e.status}
                                         </td>
 
                                         <td>
                                             <div className='actions'>
-                                                <span className='viewBtn'>View</span>
-                                                <span className='editBtn'>Edit</span>
-                                                <span className='deleteBtn'>Delete</span>
+
+                                                <span className='viewBtn'>
+                                                    View
+                                                </span>
+
+                                                <span className='editBtn'>
+                                                    Edit
+                                                </span>
+
+                                                <span
+                                                    className='deleteBtn'
+                                                    onClick={() => deleteEvent(e.id)}
+                                                >
+                                                    Delete
+                                                </span>
+
                                             </div>
                                         </td>
+
                                     </tr>
                                 ))
                             )}
+
                         </tbody>
 
                     </table>

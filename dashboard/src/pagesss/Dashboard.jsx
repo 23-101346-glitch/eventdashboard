@@ -29,7 +29,7 @@ const Dashboard = () => {
         setLoading(true);
 
         const { data, error } = await supabase
-            .from('Bookings')
+            .from('Allbookings')
             .select('*')
             .order('created_at', { ascending: false });
 
@@ -135,9 +135,9 @@ const Dashboard = () => {
                                 ) : (
                                     bookings.map((b) => (
                                         <tr key={b.id}>
-                                            <td>{b.user_name}</td>
+                                            <td>{b.username}</td>
                                             <td>{b.event_name}</td>
-                                            <td>${b.amount}</td>
+                                            <td>${b.price}</td>
                                             <td className={`status ${b.status}`}>
                                                 {b.status}
                                             </td>

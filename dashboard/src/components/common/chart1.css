@@ -1,0 +1,24 @@
+.chart1{
+    display: flex;
+    width: 399.6px;
+    height: 395.6px;
+    padding: 24.8px 0.8px 24.8px 0.8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.chartt{
+    color: #FFF;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px; /* 100% */
+}
+.chartp{
+    width: 350px;
+    height: 300px;
+    flex-shrink: 0;
+}

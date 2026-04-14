@@ -1,3 +1,7 @@
+@font-face {
+    font-family: 'in';
+    src: url(../fonts/Inter-VariableFont_opsz\,wght.ttf);
+}
 *{
     margin: 0;
     padding: 0;
@@ -5,14 +9,16 @@
     scroll-behavior: smooth;
     text-align: center;
     box-sizing: border-box;
+    font-family: 'in';
 }
 button{
     width: fit-content;
 }
 body{
-    background: rgba(10, 10, 27, 0.95);
+    background:var(--bg-primary) ;
     width: 100%;
     height: 100vh;
+    font-family: 'in';
     margin: 0 auto;
 }
 h1{
@@ -25,9 +31,10 @@ h1{
 }
 h2{
     color: var(--text-muted);
-    text-align: center;
+    text-align: left;
     font-size: 16px;
     font-style: normal;
+    font-family: 'in';
     font-weight: 400;
     line-height: 24px; /* 150% */
 }
@@ -38,4 +45,184 @@ h3{
     font-weight: 500;
     line-height: 32px; /* 133.333% */
 }
+.dbody{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    align-self: stretch;
+    gap: 24px;
+    margin-left: 255px;  
+    margin-top: 64px;     
+    padding: 24px;
+    color: white;
+}
+.titledivv{
+    display: flex;
+    height: 64px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+.insightsdiv{
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-direction: row;
+}
+.charts{
+    display: flex;
+    height: 395.6px;
+    align-items: flex-start;
+    gap: 24px;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+.chart1{
+    display: flex;
+    width: 399.6px;
+    height: 395.6px;
+    padding: 24.8px 0.8px 24.8px 0.8px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.charts {
+    display: flex;
+    height: 395.6px;
+    align-items: flex-start;
+    gap: 24px;
+    flex-shrink: 0;
+    align-self: stretch;
+}
 
+.chart1 {
+    display: flex;
+    width: 399.6px;
+    height: 395.6px;
+    padding: 24.8px 12px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+
+.chartt {
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.bookingTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; 
+    color: white;
+    font-size: 13px;
+}
+
+.bookingTable th {
+    text-align: left;
+    padding: 10px 12px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.bookingTable td {
+    padding: 10px 12px;
+    background: transparent;
+    border-bottom: 1px solid #1E2939;
+}
+
+.status {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.confirmed {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.pending {
+    background: rgba(234, 179, 8, 0.15);
+    color: #eab308;
+}
+
+.cancelled {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+.bookingTable td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #1E2939;
+    color: #e2e8f0;
+}
+.ratingdiv{
+    display: flex;
+    height: 133.6px;
+    padding: 24px 0 0 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-shrink: 0;
+    align-self: stretch;
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.rd1{
+    display: flex;
+    width: 773.6px;
+    height: 84px;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+.ricon{
+    width: 64px;
+    height: 64px;
+    background-image: url(../assets/r1Container.png);
+}
+.rd2{
+    display: flex;
+    width: 159px;
+    height: 84px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.av{
+    color: #99A1AF;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+}
+.startsdiv{
+    display: flex;
+    height: 36px;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    align-self: stretch;
+}
+.four{
+    color: #FFF;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 36px; /* 120% */
+}
+.stars{
+   width: 100.01px;
+   height: 20px;
+   background-image: url(../assets/starsGroup\ 6.png);
+}

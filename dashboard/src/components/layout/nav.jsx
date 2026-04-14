@@ -18,8 +18,7 @@ const Nav = () => {
   const navigate = useNavigate();
 
   return (
-    <nav>
-
+    <>
       <div className='navdiv'>
 
         <div className='adminnav'>
@@ -30,64 +29,56 @@ const Nav = () => {
         </div>
 
         <div className='nav1'>
+          <Navtext 
+          navtext="Dashboard" 
+          navicon={icon1} 
+          active={active === 'dashboard'}
+           onClick={() => setActive('dashboard')}
+            />
 
           <Navtext
-            navtext="Dashboard"
-            navicon={icon1}
-            active={active === 'dashboard'}
-            onClick={() => setActive('dashboard')}
-          />
+           navtext="Events" 
+          navicon={icon2} 
+          active={active === 'events'} 
+          onClick={() => setActive('events')} />
+
+          <Navtext 
+          navtext="Bookings" 
+          navicon={icon3}
+           active={active === 'bookings'} 
+           onClick={() => setActive('bookings')} />
 
           <Navtext
-            navtext="Events"
-            navicon={icon2}
-            active={active === 'events'}
-            onClick={() => setActive('events')}
-          />
+           navtext="Categories" 
+           navicon={icon4} 
+           active={active === 'categories'} 
+           onClick={() => setActive('categories')} />
 
           <Navtext
-            navtext="Bookings"
-            navicon={icon3}
-            active={active === 'bookings'}
-            onClick={() => setActive('bookings')}
-          />
+           navtext="Users" 
+           navicon={icon5} 
+           active={active === 'users'} 
+           onClick={() => setActive('users')} />
 
           <Navtext
-            navtext="Categories"
-            navicon={icon4}
-            active={active === 'categories'}
-            onClick={() => setActive('categories')}
-          />
+           navtext="Support Messages" 
+           navicon={icon6} 
+           active={active === 'support'} 
+           onClick={() => setActive('support')} />
 
-          <Navtext
-            navtext="Users"
-            navicon={icon5}
-            active={active === 'users'}
-            onClick={() => setActive('users')}
-          />
+          <Navtext 
+          navtext="Feedback / Reviews" 
+          navicon={icon7} 
+          active={active === 'feedback'} 
+          onClick={() => setActive('feedback')} />
 
-          <Navtext
-            navtext="Support Messages"
-            navicon={icon6}
-            active={active === 'support'}
-            onClick={() => setActive('support')}
-          />
-
-          <Navtext
-            navtext="Feedback / Reviews"
-            navicon={icon7}
-            active={active === 'feedback'}
-            onClick={() => setActive('feedback')}
-          />
-
-          <Navtext
-            navtext="Site Content"
-            navicon={icon8}
-            active={active === 'content'}
-            onClick={() => setActive('content')}
-          />
-
+          <Navtext 
+          navtext="Site Content" 
+          navicon={icon8} 
+          active={active === 'content'} 
+          onClick={() => setActive('content')} />
         </div>
+
       </div>
 
       <div className='nav2'>
@@ -108,8 +99,7 @@ const Nav = () => {
         ></div>
 
       </div>
-
-    </nav>
+    </>
   );
 };
 

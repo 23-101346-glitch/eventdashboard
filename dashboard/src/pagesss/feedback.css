@@ -1,0 +1,142 @@
+.feedbackdiv{
+    display: flex;
+width: 823.2px;
+padding: 24px 0 0 24px;
+flex-direction: column;
+align-items: flex-start;
+border-radius: 14px;
+border: 0.8px solid #1E2939;
+background: #0A0A1B;
+}
+.dbody {
+    padding: 24px;
+}
+.titledivv h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.titledivv h2 {
+    color: #94A3B8;
+    font-size: 14px;
+}
+
+.bookingdiv11 {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+.feedbacklist {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+.feedbackdiv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 823.2px;
+    padding: 24px 24px 16px 24px;
+
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.feedbacktop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.feedbacktop h3 {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+.starss {
+    color: #FFD700;
+    font-size: 14px;
+}
+
+.feedbackcomment {
+    color: #AAB4D4;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.feedbackdate {
+    color: #6B7280;
+    font-size: 12px;
+}
+
+.empty {
+    color: #94A3B8;
+    font-size: 14px;
+    padding: 20px;
+}
+.feedbacklist {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+.feedbackdiv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 823.2px;
+    padding: 24px;
+
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.feedbacktop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.feedbacktop h3 {
+    color: white;
+    font-size: 14px;
+}
+.feedbackactions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stars {
+    color: #FFD700;
+    font-size: 14px;
+}
+.feedbackcomment {
+    color: #AAB4D4;
+    font-size: 13px;
+}
+.feedbackdate {
+    color: #6B7280;
+    font-size: 12px;
+}
+.deleteIcon {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #FF4D4D;
+    transition: 0.2s;
+}
+
+.deleteIcon:hover {
+    transform: scale(1.2);
+}
+
+.empty {
+    color: #94A3B8;
+    padding: 20px;
+}

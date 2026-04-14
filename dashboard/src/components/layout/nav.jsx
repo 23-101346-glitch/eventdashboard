@@ -72,13 +72,6 @@ const Nav = () => {
           />
 
           <Navtext
-            navtext="Support Messages"
-            navicon={icon6}
-            active={isActive('/support')}
-            onClick={() => goTo('/support')}
-          />
-
-          <Navtext
             navtext="Feedback / Reviews"
             navicon={icon7}
             active={isActive('/feedback')}
@@ -88,8 +81,8 @@ const Nav = () => {
           <Navtext
             navtext="Site Content"
             navicon={icon8}
-            active={isActive('/content')}
-            onClick={() => goTo('/content')}
+            active={isActive('/sitecontent')}
+            onClick={() => goTo('/sitecontent')}
           />
 
         </div>

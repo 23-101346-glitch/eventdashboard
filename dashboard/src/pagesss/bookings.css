@@ -1,0 +1,8 @@
+.bookingdiv11{
+    display: flex;
+    height: 113.6px;
+    align-items: flex-start;
+    gap: 24px;
+    flex-shrink: 0;
+    align-self: stretch;
+}

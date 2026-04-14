@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './nav.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 import Navtext from '../common/navtext';
 
@@ -14,8 +14,14 @@ import icon7 from '../../assets/Icon7.svg';
 import icon8 from '../../assets/Icon8.svg';
 
 const Nav = () => {
-  const [active, setActive] = useState('dashboard');
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path) => location.pathname === path;
+
+  const goTo = (path) => {
+    navigate(path);
+  };
 
   return (
     <>
@@ -29,54 +35,63 @@ const Nav = () => {
         </div>
 
         <div className='nav1'>
-          <Navtext 
-          navtext="Dashboard" 
-          navicon={icon1} 
-          active={active === 'dashboard'}
-           onClick={() => setActive('dashboard')}
-            />
 
           <Navtext
-           navtext="Events" 
-          navicon={icon2} 
-          active={active === 'events'} 
-          onClick={() => setActive('events')} />
-
-          <Navtext 
-          navtext="Bookings" 
-          navicon={icon3}
-           active={active === 'bookings'} 
-           onClick={() => setActive('bookings')} />
+            navtext="Dashboard"
+            navicon={icon1}
+            active={isActive('/dashboard')}
+            onClick={() => goTo('/dashboard')}
+          />
 
           <Navtext
-           navtext="Categories" 
-           navicon={icon4} 
-           active={active === 'categories'} 
-           onClick={() => setActive('categories')} />
+            navtext="Events"
+            navicon={icon2}
+            active={isActive('/events')}
+            onClick={() => goTo('/events')}
+          />
 
           <Navtext
-           navtext="Users" 
-           navicon={icon5} 
-           active={active === 'users'} 
-           onClick={() => setActive('users')} />
+            navtext="Bookings"
+            navicon={icon3}
+            active={isActive('/bookings')}
+            onClick={() => goTo('/bookings')}
+          />
 
           <Navtext
-           navtext="Support Messages" 
-           navicon={icon6} 
-           active={active === 'support'} 
-           onClick={() => setActive('support')} />
+            navtext="Categories"
+            navicon={icon4}
+            active={isActive('/categories')}
+            onClick={() => goTo('/categories')}
+          />
 
-          <Navtext 
-          navtext="Feedback / Reviews" 
-          navicon={icon7} 
-          active={active === 'feedback'} 
-          onClick={() => setActive('feedback')} />
+          <Navtext
+            navtext="Users"
+            navicon={icon5}
+            active={isActive('/users')}
+            onClick={() => goTo('/users')}
+          />
 
-          <Navtext 
-          navtext="Site Content" 
-          navicon={icon8} 
-          active={active === 'content'} 
-          onClick={() => setActive('content')} />
+          <Navtext
+            navtext="Support Messages"
+            navicon={icon6}
+            active={isActive('/support')}
+            onClick={() => goTo('/support')}
+          />
+
+          <Navtext
+            navtext="Feedback / Reviews"
+            navicon={icon7}
+            active={isActive('/feedback')}
+            onClick={() => goTo('/feedback')}
+          />
+
+          <Navtext
+            navtext="Site Content"
+            navicon={icon8}
+            active={isActive('/content')}
+            onClick={() => goTo('/content')}
+          />
+
         </div>
 
       </div>

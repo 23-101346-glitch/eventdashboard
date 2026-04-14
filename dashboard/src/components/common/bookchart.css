@@ -1,0 +1,47 @@
+.booktable{
+    display: flex;
+    width: 187.8px;
+    height: 113.6px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    border: 0.8px solid #1E2939;
+    background: #0A0A1B;
+}
+.booktable1{
+    display: flex;
+    width: 150px;
+    height: 64px;
+    padding-right: 0;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+.bt22{
+    display: flex;
+width: 98px;
+height: 64px;
+flex-direction: column;
+align-items: flex-start;
+gap: 8px;
+flex-shrink: 0;
+}
+.bicont{
+    width: 46.4px;
+height: 46.4px;
+}
+.totalbook{
+    color: #99A1AF;
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 20px; /* 142.857% */
+}
+.bnum{
+    color: #FFF;
+font-size: 30px;
+font-style: normal;
+font-weight: 500;
+line-height: 36px; /* 120% */
+}
